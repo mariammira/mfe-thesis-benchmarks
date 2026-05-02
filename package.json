@@ -1,0 +1,24 @@
+{
+  "name": "mfe-thesis-benchmarks",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Thesis: Cross-Origin MFE State Management Benchmarks",
+  "scripts": {
+    "start": "concurrently \"npm run start --workspaces\"",
+    "build": "npm run build --workspaces",
+    "clean": "rm -rf node_modules && npm run clean --workspaces"
+  },
+  "workspaces": [
+    "packages/shell",
+    "packages/hub-core",
+    "packages/project-redux/*",
+    "packages/project-event/*",
+    "packages/project-hub/*"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  }
+}
