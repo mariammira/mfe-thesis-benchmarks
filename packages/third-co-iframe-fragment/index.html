@@ -1,0 +1,30 @@
+<html>
+  <head> 
+  </head>
+
+  <body>
+   <h1> Checkout Iframe Fragment  </h1>
+   <div id="content"></div>
+    <script>
+
+        let hubPort;
+
+        window.addEventListener('message', (event) => {
+        if (event.data.type === 'RECEIVE_PORT' && event.data.from === 'mfe-bridge') {
+            hubPort = event.ports[0];
+            
+            hubPort.onmessage = (e) => {
+                document.body.innerHTML += `<p>New Product: ${e.data.name}</p>`;
+
+            };
+
+        }
+        });
+
+        function sendToHub(msg) {
+        if (hubPort) hubPort.postMessage(msg);
+        }
+ 
+    </script>
+  </body>
+</html>

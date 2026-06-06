@@ -12,10 +12,16 @@ module.exports = {
       filename: 'remoteEntry.js',
       exposes: {
         './ProductsIndex': './src/index',
-      },
+        },
+      remotes: {
+        container: "container@http://localhost:8080/remoteEntry.js"},
+      shared: {
+        redux: { singleton: true, requiredVersion: false }
+      }
     }),
     new HtmlWebpackPlugin({
       template: './public/index.html',
+      
     }),
   ],
 };
